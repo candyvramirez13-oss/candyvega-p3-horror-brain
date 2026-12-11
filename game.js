@@ -1334,58 +1334,44 @@ for (
 // PILLOWS
 // ==========================================================
 
+// Left pillow resting on the sofa cushion.
 const pillow1 =
     addBox(
         livingRoomGroup,
-        0.72, 0.68, 0.23,
+        0.62,
+        0.58,
+        0.34,
         pillowCream,
-        -6.76, 1.18, -1.82
+        -6.35,
+        0.92,
+        -1.55
     );
 
-pillow1.rotation.z = -0.18;
+pillow1.rotation.x =
+    -0.08;
+
+pillow1.rotation.z =
+    -0.16;
 
 
+// Right pillow resting on the sofa cushion.
 const pillow2 =
     addBox(
         livingRoomGroup,
-        0.72, 0.7, 0.23,
+        0.62,
+        0.58,
+        0.34,
         pillowCream,
-        -3.55, 1.2, -1.84
+        -3.95,
+        0.92,
+        -1.57
     );
 
-pillow2.rotation.z = 0.11;
+pillow2.rotation.x =
+    -0.08;
 
-
-// ==========================================================
-// DRAPED BLANKETS
-// ==========================================================
-
-// Cream blanket over sofa back.
-
-const creamBlanket =
-    addBox(
-        livingRoomGroup,
-        1.15, 0.055, 2.05,
-        blanketCream,
-        -5.45, 1.48, -1.55
-    );
-
-creamBlanket.rotation.x = 0.28;
-
-
-// Mustard blanket across right seat.
-
-const mustardBlanket =
-    addBox(
-        livingRoomGroup,
-        2.2, 0.055, 1.35,
-        blanketMustard,
-        -4.25, 0.9, -1.35
-    );
-
-mustardBlanket.rotation.z = -0.06;
-
-
+pillow2.rotation.z =
+    0.14;
 // ==========================================================
 // TWO-TONE COFFEE TABLE
 // ==========================================================
@@ -1546,44 +1532,53 @@ for (
 
 // ==========================================================
 // SIDE TABLE + LAMP
+// Moved away from umbrella stand for clearer separation
 // ==========================================================
 
 addBox(
     livingRoomGroup,
     0.9, 0.13, 0.85,
     tableWood,
-    -2.52, 0.68, -1.9
+    -2.75, 0.68, -1.20
 );
-
 
 addBox(
     livingRoomGroup,
     0.1, 0.65, 0.1,
     tableWood,
-    -2.52, 0.34, -1.9
+    -2.75, 0.34, -1.20
 );
-
 
 const lampBase =
     new THREE.Mesh(
         new THREE.CylinderGeometry(
-            0.14, 0.18, 0.36, 16
+            0.14,
+            0.18,
+            0.36,
+            16
         ),
         downstairsBlackMetal
     );
 
 lampBase.position.set(
-    -2.52, 1.0, -1.9
+    -2.75,
+    1.0,
+    -1.20
 );
 
-livingRoomGroup.add(lampBase);
-
+livingRoomGroup.add(
+    lampBase
+);
 
 const lampShade =
     new THREE.Mesh(
         new THREE.CylinderGeometry(
-            0.25, 0.38, 0.46,
-            20, 1, true
+            0.25,
+            0.38,
+            0.46,
+            20,
+            1,
+            true
         ),
         new THREE.MeshStandardMaterial({
             color: 0x9b8c7d,
@@ -1592,11 +1587,14 @@ const lampShade =
     );
 
 lampShade.position.set(
-    -2.52, 1.42, -1.9
+    -2.75,
+    1.42,
+    -1.20
 );
 
-livingRoomGroup.add(lampShade);
-
+livingRoomGroup.add(
+    lampShade
+);
 
 // ==========================================================
 // TV CONSOLE
@@ -2664,9 +2662,9 @@ const umbrellaStand =
 
 
 umbrellaStand.position.set(
-    -2.48,
+    -2.03,
     0.46,
-    -1.75
+    -1.85
 );
 
 
@@ -2703,9 +2701,9 @@ standRim.rotation.x =
 
 
 standRim.position.set(
-    -2.48,
+    -2.03,
     0.92,
-    -1.75
+    -1.85
 );
 
 
@@ -2735,23 +2733,17 @@ const umbrellaCanopyMaterial =
 
 const umbrellaData = [
     {
-        x: -2.64,
-        y: 1.25,
-        z: -1.77,
-        angle: -0.10
+        x: -2.19,
+        y: 1.32,
+        z: -1.87,
+        angle: -0.18
     },
     {
-        x: -2.49,
-        y: 1.28,
-        z: -1.74,
-        angle: 0.02
+        x: -2.04,
+        y: 1.34,
+        z: -1.84,
+        angle: 0.16
     },
-    {
-        x: -2.34,
-        y: 1.22,
-        z: -1.77,
-        angle: 0.11
-    }
 ];
 
 
@@ -2793,9 +2785,9 @@ for (
     const foldedCanopy =
         new THREE.Mesh(
             new THREE.ConeGeometry(
-                0.11,
-                0.58,
-                12,
+                0.16,
+                0.48,
+                16,
                 1,
                 true
             ),
@@ -2817,6 +2809,31 @@ for (
     downstairs.add(
         foldedCanopy
     );
+    // Small handle at the top.
+const umbrellaHandle =
+    new THREE.Mesh(
+        new THREE.TorusGeometry(
+            0.07,
+            0.018,
+            8,
+            16,
+            Math.PI
+        ),
+        umbrellaShaftMaterial
+    );
+
+umbrellaHandle.position.set(
+    info.x,
+    info.y + 0.67,
+    info.z
+);
+
+umbrellaHandle.rotation.z =
+    Math.PI / 2 + info.angle;
+
+downstairs.add(
+    umbrellaHandle
+);
 }
 
 
@@ -2826,72 +2843,89 @@ for (
 
 const batMaterial =
     new THREE.MeshStandardMaterial({
-        color: 0x8d5b35,
-        roughness: 0.64
+        color: 0xa66d3f,
+        roughness: 0.58
     });
 
+const batGripMaterial =
+    new THREE.MeshStandardMaterial({
+        color: 0x3d2518,
+        roughness: 0.78
+    });
 
+// Main tapered barrel.
 const bat =
     new THREE.Mesh(
         new THREE.CylinderGeometry(
-            0.065,
-            0.135,
-            1.78,
-            24
+            0.055,
+            0.145,
+            1.42,
+            28
         ),
         batMaterial
     );
 
-
-// Bottom sits visually inside the stand.
-// Top leans toward the open room.
-
 bat.position.set(
-    -2.17,
-    1.24,
-    -1.73
+    -1.72,
+    1.39,
+    -1.83
 );
-
 
 bat.rotation.z =
     -0.22;
-
 
 downstairs.add(
     bat
 );
 
-
-// Slightly darker grip at bottom.
-
+// Narrow handle below the barrel.
 const batGrip =
     new THREE.Mesh(
         new THREE.CylinderGeometry(
-            0.07,
-            0.07,
-            0.34,
-            16
+            0.030,
+            0.038,
+            0.60,
+            20
         ),
-        new THREE.MeshStandardMaterial({
-            color: 0x3d2518,
-            roughness: 0.75
-        })
+        batGripMaterial
     );
 
-
 batGrip.position.set(
-    -2.36,
-    0.39,
-    -1.73
+    -1.87,
+    0.52,
+    -1.83
 );
-
 
 batGrip.rotation.z =
     -0.22;
 
-
 downstairs.add(
     batGrip
+);
+
+// Small knob at the bottom of the handle.
+const batKnob =
+    new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            0.058,
+            0.045,
+            0.075,
+            20
+        ),
+        batGripMaterial
+    );
+
+batKnob.position.set(
+    -1.94,
+    0.25,
+    -1.83
+);
+
+batKnob.rotation.z =
+    -0.22;
+
+downstairs.add(
+    batKnob
 );
 
 
@@ -3031,7 +3065,7 @@ const flashlight =
         0xfff2d8,
         62,
         25,
-        Math.PI / 8,
+        Math.PI / 10,
         0.52,
         1.62
     );
@@ -3139,13 +3173,19 @@ function updateFlashlight() {
 
 
     flashlight.target.position
-        .copy(camera.position)
-        .addScaledVector(
-            flashlightDirection,
-            11
-        );
+    .copy(camera.position)
+    .addScaledVector(
+        flashlightDirection,
+        11
+    );
 
+// Final flashlight offset:
+// aimed slightly right and lower.
+flashlight.target.position.x +=
+    1.5;
 
+flashlight.target.position.y -=
+    0.75;
     flashlightFill.position
         .copy(camera.position)
         .addScaledVector(
@@ -3157,9 +3197,6 @@ function updateFlashlight() {
     flashlight.target
         .updateMatrixWorld();
 }
-
-
-    
 
     flashlight.target
         .updateMatrixWorld();
@@ -4237,46 +4274,6 @@ for (
 
 
 // ==========================================================
-// CONSOLE TABLE
-// ==========================================================
-
-addBox(
-    upstairs,
-    1.8, 0.15, 0.7,
-    upstairsWoodMaterial,
-    -1.7, 0.9, -5
-);
-
-
-addBox(
-    upstairs,
-    0.12, 0.9, 0.12,
-    upstairsWoodMaterial,
-    -2.4, 0.45, -5.2
-);
-
-
-addBox(
-    upstairs,
-    0.12, 0.9, 0.12,
-    upstairsWoodMaterial,
-    -1, 0.45, -5.2
-);
-
-
-// Picture above console
-addBox(
-    upstairs,
-    1.6, 1.2, 0.08,
-    new THREE.MeshStandardMaterial({
-        color: 0x15100d,
-        roughness: 0.7
-    }),
-    -2.63, 2.1, -5
-);
-
-
-// ==========================================================
 // STAIRCASE OPENING ON RIGHT
 // ==========================================================
 
@@ -4874,51 +4871,94 @@ for (
 
 // ==========================================================
 // CONSOLE TABLE POLISH
+// Positioned along the open section of the LEFT hallway wall
 // ==========================================================
 
-// Existing console can remain beneath this.
-// This gives the top more depth and adds a lower shelf.
-
+// Shallow tabletop running parallel to the wall.
 addBox(
     hallwayDetails,
-    1.9,
+    0.62,
     0.12,
-    0.76,
+    1.9,
     hallwayWoodMaterial,
-    -1.68,
+    -2.34,
     0.92,
-    -5
+    -2.9
 );
 
-
+// Lower shelf.
 addBox(
     hallwayDetails,
-    1.55,
+    0.48,
     0.09,
-    0.55,
+    1.55,
     hallwayWoodMaterial,
-    -1.68,
+    -2.38,
     0.34,
-    -5
+    -2.9
 );
 
-
-// Small drawer face.
-
+// Front leg - farther end.
 addBox(
     hallwayDetails,
-    1.35,
-    0.26,
-    0.035,
-    downstairsMediumWood,
-    -1.68,
-    0.72,
-    -4.6
+    0.10,
+    0.90,
+    0.10,
+    hallwayWoodMaterial,
+    -2.16,
+    0.36,
+    -3.58
 );
 
+// Front leg - nearer end.
+addBox(
+    hallwayDetails,
+    0.10,
+    0.90,
+    0.10,
+    hallwayWoodMaterial,
+    -2.16,
+    0.36,
+    -2.22
+);
+
+// Back leg - farther end.
+addBox(
+    hallwayDetails,
+    0.10,
+    0.90,
+    0.10,
+    hallwayWoodMaterial,
+    -2.55,
+    0.36,
+    -3.58
+);
+
+// Back leg - nearer end.
+addBox(
+    hallwayDetails,
+    0.10,
+    0.90,
+    0.10,
+    hallwayWoodMaterial,
+    -2.55,
+    0.36,
+    -2.22
+);
+
+// Drawer face facing into the hallway.
+addBox(
+    hallwayDetails,
+    0.035,
+    0.26,
+    1.35,
+    downstairsMediumWood,
+    -2.01,
+    0.72,
+    -2.9
+);
 
 // Drawer knob.
-
 const hallwayDrawerKnob =
     new THREE.Mesh(
         new THREE.SphereGeometry(
@@ -4929,25 +4969,21 @@ const hallwayDrawerKnob =
         hallwayMetal
     );
 
-
 hallwayDrawerKnob.position.set(
-    -1.68,
+    -1.97,
     0.72,
-    -4.56
+    -2.9
 );
-
 
 hallwayDetails.add(
     hallwayDrawerKnob
 );
-
 
 // ==========================================================
 // CONSOLE TABLE DECOR
 // ==========================================================
 
 // Small lamp.
-
 const hallwayLampStem =
     new THREE.Mesh(
         new THREE.CylinderGeometry(
@@ -4959,18 +4995,15 @@ const hallwayLampStem =
         hallwayMetal
     );
 
-
 hallwayLampStem.position.set(
-    -2.05,
+    -2.29,
     1.24,
-    -5
+    -3.42
 );
-
 
 hallwayDetails.add(
     hallwayLampStem
 );
-
 
 const hallwayLampShade =
     new THREE.Mesh(
@@ -4988,39 +5021,33 @@ const hallwayLampShade =
         })
     );
 
-
 hallwayLampShade.position.set(
-    -2.05,
+    -2.29,
     1.62,
-    -5
+    -3.42
 );
-
 
 hallwayDetails.add(
     hallwayLampShade
 );
 
-
 // Small stack of books.
-
 const hallwayBookColors = [
     0x58382d,
     0x303942,
     0x6f5940
 ];
 
-
 for (
     let bookIndex = 0;
     bookIndex < 3;
     bookIndex++
 ) {
-
     addBox(
         hallwayDetails,
-        0.48,
-        0.055,
         0.30,
+        0.055,
+        0.48,
 
         new THREE.MeshStandardMaterial({
             color:
@@ -5030,21 +5057,17 @@ for (
             roughness: 0.9
         }),
 
-        -1.38,
+        -2.27,
         1.02 +
         bookIndex * 0.06,
-        -5
+        -2.52
     );
 }
-
-
 // ==========================================================
-// WALL ART
+// WALL ART ABOVE CONSOLE
 // ==========================================================
 
-// One frame on the left side farther down the corridor.
-// Keep this simple to avoid another picture-placement saga. 😭
-
+// Dark outer frame.
 addBox(
     hallwayDetails,
     0.07,
@@ -5052,28 +5075,38 @@ addBox(
     1.20,
     downstairsDarkWood,
     -2.57,
-    2.35,
-    -11.2
+    2.25,
+    -2.9
 );
 
-
+// Muted artwork inside the frame.
 addBox(
     hallwayDetails,
     0.035,
     0.87,
     1.02,
-
     new THREE.MeshStandardMaterial({
-        color: 0x625c54,
+        color: 0x292522,
+        roughness: 0.88
+    }),
+    -2.52,
+    2.25,
+    -2.9
+);
+// Subtle abstract highlight inside the artwork.
+addBox(
+    hallwayDetails,
+    0.025,
+    0.46,
+    0.18,
+    new THREE.MeshStandardMaterial({
+        color: 0x756c62,
         roughness: 1
     }),
-
-    -2.52,
-    2.35,
-    -11.2
+    -2.49,
+    2.25,
+    -2.9
 );
-
-
 // ==========================================================
 // FAR-DOOR LIGHT LEAK
 // ==========================================================
@@ -10414,10 +10447,15 @@ openSourcesButton.style.display =
 
 
 openSourcesButton.style.margin =
-    "16px auto 25px";
+    "18px auto 0px";
 
 
-thrillerResearchPage.appendChild(
+const thrillerEnding =
+    thrillerResearchPage.querySelector(
+        ".thriller-ending"
+    );
+
+thrillerEnding.appendChild(
     openSourcesButton
 );
 
@@ -10941,6 +10979,15 @@ sourcesPage.innerHTML = `
         https://www.reddit.com/r/horror/comments/1dal6ju/why_do_you_think_we_love_horror_so_much/
     </a>
 </p>
+<h2 class="references-section-heading">
+    Original Primary Research
+</h2>
+
+<p class="apa-reference">
+    Vega, C. (2026).
+    <em>Horror &amp; suspense habits: Student responses</em>
+    [Unpublished survey data].
+</p>
 
 
 <section class="media-sources">
@@ -11100,7 +11147,92 @@ sourcesPage.innerHTML = `
     </article>
 
 </section>
+<section
+    style="
+        margin-top:42px;
+        padding:28px;
+        background:rgba(90, 0, 0, 0.18);
+        border:1px solid rgba(255, 90, 80, 0.3);
+        border-left:4px solid #ff5149;
+        border-radius:6px;
+    "
+>
+    <p
+        style="
+            margin:0 0 8px;
+            color:#ff6860;
+            font-size:0.76rem;
+            font-weight:900;
+            letter-spacing:0.18em;
+            text-transform:uppercase;
+        "
+    >
+        Final Research File
+    </p>
 
+    <h2
+        style="
+            margin:0 0 18px;
+            color:#ffffff;
+            font-size:clamp(1.6rem, 4vw, 2.3rem);
+        "
+    >
+        What This Project Suggests
+    </h2>
+
+    <p
+        style="
+            margin:0 0 16px;
+            color:#ead9d7;
+            font-size:1rem;
+            line-height:1.75;
+        "
+    >
+        The Horror Brain suggests that fictional fear is not a
+        single, universal experience. Slasher-style horror can
+        emphasize immediate threats, sudden sensory cues, and
+        pressure to react, while psychological-thriller-style fear
+        can extend uncertainty by limiting information and making
+        audiences anticipate what might happen next.
+    </p>
+
+    <p
+        style="
+            margin:0 0 16px;
+            color:#ead9d7;
+            font-size:1rem;
+            line-height:1.75;
+        "
+    >
+        The interactive experience turns that distinction into a
+        choice before explaining it through research. The current
+        student survey adds another layer: most respondents chose
+        concealment when imagining how they would respond to the
+        threat, while jump scares and loud audio remained the most
+        common individual scare trigger. Several respondents also
+        described becoming highly focused on predicting what would
+        happen next when a threat remained hidden.
+    </p>
+
+    <p
+        style="
+            margin:0;
+            color:#ffffff;
+            font-size:1.03rem;
+            line-height:1.75;
+        "
+    >
+        <strong>
+            The point is not to decide which kind of horror is
+            scarier.
+        </strong>
+        Instead, the project asks viewers to notice how fear is
+        constructed, recognize which techniques affect them, and
+        approach horror as a deliberately designed psychological
+        experience rather than assuming that all frightening media
+        produces the same response.
+    </p>
+</section>
 
         <div class="sources-actions">
     <button
@@ -11131,826 +11263,756 @@ document.body.appendChild(
 // ==========================================================
 // PAGE 4: STUDENT DATA
 // ==========================================================
-const studentSurveyData = {
 
-    totalResponses: 5,
+const studentSurveyData = {
+    totalResponses: 30,
+
+    viewingFrequency: {
+        prettyOften: 13,
+        sometimes: 11,
+        halloweenOnly: 3,
+        never: 3
+    },
 
     survivalChoice: {
-        hide: 4,
-        confront: 1
+        hide: 16,
+        confront: 14
     },
 
     scareType: {
-        jumpScares: 2,
-        slowBurn: 1,
-        both: 1,
-        neither: 1
+        jumpScares: 10,
+        slowBurn: 9,
+        both: 7,
+        neither: 4
     },
 
     hiddenThreatReaction: {
-        predictionFocused: 3,
-        lookedAway: 2
-    },
-
-    physicalReaction: {
-        flinching: 3,
-        chills: 1,
-        tension: 1
+        predictionFocused: 16,
+        lookedAway: 8,
+        calm: 4,
+        bored: 2
     },
 
     safeStressRatings: [
-        3,
-        5,
-        5,
-        3,
-        2
-    ]
+        1, 1,
+        2, 2, 2,
+        3, 3, 3, 3, 3, 3, 3,
+        4, 4, 4, 4, 4, 4, 4, 4,
+        5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+    ],
 
+    physicalReaction: {
+        flinching: 9,
+        tension: 7,
+        adrenaline: 6,
+        chills: 5,
+        relaxed: 3
+    }
 };
 
- const studentDataPage =
+
+function surveyPercent(value) {
+    return (
+        value /
+        studentSurveyData.totalResponses *
+        100
+    ).toFixed(1);
+}
+
+
+const safeStressAverage =
+    (
+        studentSurveyData.safeStressRatings.reduce(
+            (total, rating) => {
+                return total + rating;
+            },
+            0
+        ) /
+        studentSurveyData.safeStressRatings.length
+    ).toFixed(1);
+
+
+function createSurveyBar(
+    label,
+    value,
+    secondary = false
+) {
+    const percentage =
+        surveyPercent(value);
+
+    return `
+        <div class="student-result">
+            <div class="student-result-heading">
+                <div>
+                    <div class="student-result-name">
+                        ${label}
+                    </div>
+
+                    <div class="student-result-count">
+                        ${value} of
+                        ${studentSurveyData.totalResponses}
+                        responses
+                    </div>
+                </div>
+
+                <div class="student-result-percent">
+                    ${percentage}%
+                </div>
+            </div>
+
+            <div
+                class="student-result-bar"
+                aria-hidden="true"
+            >
+                <div
+                    class="
+                        student-result-fill
+                        ${secondary ? "secondary" : ""}
+                    "
+                    style="width:${percentage}%;"
+                ></div>
+            </div>
+        </div>
+    `;
+}
+
+
+function createSurveyCard(
+    label,
+    value,
+    highlighted = false
+) {
+    return `
+        <div
+            class="
+                student-card
+                ${highlighted ? "highlight" : ""}
+            "
+        >
+            <div class="student-card-percent">
+                ${surveyPercent(value)}%
+            </div>
+
+            <div class="student-card-label">
+                ${label}
+            </div>
+
+            <div class="student-card-count">
+                ${value} of
+                ${studentSurveyData.totalResponses}
+            </div>
+        </div>
+    `;
+}
+
+
+const studentDataPage =
     document.createElement("section");
+
 
 studentDataPage.setAttribute(
     "aria-label",
     "Student response data"
 );
 
-studentDataPage.style.position = "fixed";
-studentDataPage.style.inset = "0";
-studentDataPage.style.zIndex = "1100";
-studentDataPage.style.display = "none";
-studentDataPage.style.overflowX = "hidden";
-studentDataPage.style.overflowY = "auto";
-studentDataPage.style.touchAction = "pan-y";
+
+studentDataPage.style.position =
+    "fixed";
+
+studentDataPage.style.inset =
+    "0";
+
+studentDataPage.style.zIndex =
+    "1100";
+
+studentDataPage.style.display =
+    "none";
+
+studentDataPage.style.overflowX =
+    "hidden";
+
+studentDataPage.style.overflowY =
+    "auto";
+
+studentDataPage.style.touchAction =
+    "pan-y";
+
 studentDataPage.style.background =
     "linear-gradient(180deg, #080808 0%, #260403 55%, #080808 100%)";
-studentDataPage.style.color = "#f8eeee";
+
+studentDataPage.style.color =
+    "#f8eeee";
+
 studentDataPage.style.fontFamily =
     "Arial, Helvetica, sans-serif";
 
+
 studentDataPage.innerHTML = `
-    <main
-        style="
-            width:min(900px, calc(100% - 48px));
+    <style>
+        .student-data-content {
+            width:min(920px, calc(100% - 48px));
             margin:0 auto;
             padding:60px 0 90px;
-        "
-    >
-        <p
-            style="
-                margin:0 0 12px;
-                color:#ff6860;
-                font-size:0.78rem;
-                font-weight:800;
-                letter-spacing:0.22em;
-                text-transform:uppercase;
-            "
-        >
+        }
+
+        .student-data-kicker {
+            margin:0 0 12px;
+            color:#ff6860;
+            font-size:0.78rem;
+            font-weight:800;
+            letter-spacing:0.22em;
+            text-transform:uppercase;
+        }
+
+        .student-data-title {
+            margin:0 0 24px;
+            color:#ffffff;
+            font-size:clamp(2.5rem, 8vw, 5rem);
+            line-height:0.95;
+            text-transform:uppercase;
+            text-shadow:0 0 18px rgba(255,0,0,0.42);
+        }
+
+        .student-data-intro {
+            max-width:790px;
+            margin:0 0 30px;
+            color:#ead9d7;
+            font-size:1.08rem;
+            line-height:1.75;
+        }
+
+        .student-data-status {
+            max-width:790px;
+            margin:0 0 32px;
+            padding:14px 18px;
+            color:#ff8b85;
+            background:rgba(255,104,96,0.08);
+            border:1px solid rgba(255,104,96,0.35);
+            border-radius:6px;
+            font-size:0.82rem;
+            font-weight:800;
+            letter-spacing:0.16em;
+            text-transform:uppercase;
+        }
+
+        .student-data-section {
+            max-width:790px;
+            margin-top:24px;
+            padding:26px;
+            background:rgba(0,0,0,0.35);
+            border:1px solid rgba(255,104,96,0.3);
+            border-left:4px solid #ff6860;
+            border-radius:6px;
+        }
+
+        .student-data-section:first-of-type {
+            margin-top:0;
+        }
+
+        .student-data-label {
+            margin:0 0 8px;
+            color:#ff6860;
+            font-size:0.78rem;
+            font-weight:800;
+            letter-spacing:0.18em;
+            text-transform:uppercase;
+        }
+
+        .student-data-section h2 {
+            margin:0 0 18px;
+            color:#ffffff;
+            font-size:1.5rem;
+        }
+
+        .student-data-section p {
+            margin:0 0 18px;
+            color:#ead9d7;
+            font-size:1.03rem;
+            line-height:1.75;
+        }
+
+        .student-data-section p:last-child {
+            margin-bottom:0;
+        }
+
+        .student-result {
+            margin-bottom:24px;
+        }
+
+        .student-result-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-end;
+            gap:20px;
+            margin-bottom:8px;
+        }
+
+        .student-result-name {
+            color:#ffffff;
+            font-size:1rem;
+            font-weight:800;
+        }
+
+        .student-result-count {
+            margin-top:4px;
+            color:#cbbbbb;
+            font-size:0.9rem;
+        }
+
+        .student-result-percent {
+            color:#ff6860;
+            font-size:1.8rem;
+            font-weight:900;
+        }
+
+        .student-result-bar {
+            height:10px;
+            overflow:hidden;
+            background:#301415;
+            border-radius:999px;
+        }
+
+        .student-result-fill {
+            height:100%;
+            background:#ff6860;
+            border-radius:999px;
+        }
+
+        .student-result-fill.secondary {
+            background:#9b3734;
+        }
+
+        .student-card-grid {
+            display:grid;
+            grid-template-columns:repeat(
+                auto-fit,
+                minmax(175px, 1fr)
+            );
+            gap:12px;
+        }
+
+        .student-card {
+            padding:18px;
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:6px;
+        }
+
+        .student-card.highlight {
+            background:rgba(255,104,96,0.08);
+            border-color:rgba(255,104,96,0.22);
+        }
+
+        .student-card-percent {
+            color:#ff6860;
+            font-size:1.8rem;
+            font-weight:900;
+        }
+
+        .student-card-label {
+            margin-top:6px;
+            color:#ffffff;
+            font-size:0.9rem;
+            font-weight:800;
+        }
+
+        .student-card-count {
+            margin-top:5px;
+            color:#cbbbbb;
+            font-size:0.85rem;
+        }
+
+        .student-analysis {
+            margin:24px 0 0 !important;
+            padding-top:18px;
+            border-top:1px solid rgba(255,255,255,0.12);
+            color:#cbbbbb !important;
+            font-size:0.95rem !important;
+            line-height:1.65 !important;
+        }
+
+        .student-callout {
+            padding:20px;
+            background:rgba(255,104,96,0.08);
+            border-left:3px solid #ff6860;
+            color:#ffffff !important;
+        }
+
+        .student-graph {
+            margin:24px 0 0;
+            padding:14px;
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:6px;
+        }
+
+        .student-graph img {
+            display:block;
+            width:100%;
+            height:auto;
+            border-radius:4px;
+        }
+
+        .student-graph figcaption {
+            margin-top:10px;
+            color:#cbbbbb;
+            font-size:0.88rem;
+            line-height:1.55;
+        }
+
+        .student-quote-group {
+            margin-top:18px;
+            padding:20px;
+            background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:6px;
+        }
+
+        .student-quote-heading {
+            margin:0 0 14px !important;
+            color:#ff6860 !important;
+            font-size:0.76rem !important;
+            font-weight:900;
+            letter-spacing:0.15em;
+            text-transform:uppercase;
+        }
+
+        .student-quote {
+            margin:0 0 16px;
+            padding:0 0 0 16px;
+            border-left:3px solid #ff6860;
+            color:#ffffff;
+            font-size:1rem;
+            line-height:1.7;
+        }
+
+        .student-quote.secondary {
+            border-left-color:#9b3734;
+        }
+
+        .student-quote-analysis {
+            margin:16px 0 0 !important;
+            color:#cbbbbb !important;
+            font-size:0.94rem !important;
+            line-height:1.65 !important;
+        }
+
+        .student-data-actions {
+            max-width:790px;
+            margin-top:36px;
+            padding-top:28px;
+            border-top:1px solid rgba(255,255,255,0.14);
+            display:flex;
+            flex-wrap:wrap;
+            gap:14px;
+        }
+
+        .student-data-button {
+            flex:1 1 240px;
+            padding:15px 22px;
+            color:#ffffff;
+            background:#6d0808;
+            border:1px solid #ff5555;
+            border-radius:4px;
+            font-weight:800;
+            letter-spacing:0.08em;
+            cursor:pointer;
+            box-shadow:0 0 10px rgba(255,0,0,0.25);
+            transition:
+                background 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .student-data-button:hover,
+        .student-data-button:focus-visible {
+            background:#a20d0d;
+            box-shadow:
+                0 0 14px rgba(255,50,50,0.8),
+                0 0 30px rgba(255,0,0,0.5);
+            transform:translateY(-2px);
+            outline:3px solid #ffffff;
+            outline-offset:4px;
+        }
+
+        @media (max-width:600px) {
+            .student-data-content {
+                width:min(100% - 30px, 920px);
+            }
+
+            .student-result-heading {
+                align-items:flex-start;
+                flex-direction:column;
+                gap:8px;
+            }
+
+            .student-card-grid {
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+
+    <main class="student-data-content">
+
+        <p class="student-data-kicker">
             Classroom Survey
         </p>
 
-        <h1
-            style="
-                margin:0 0 24px;
-                color:#ffffff;
-                font-size:clamp(2.5rem, 8vw, 5rem);
-                line-height:0.95;
-                text-transform:uppercase;
-                text-shadow:0 0 18px rgba(255,0,0,0.42);
-            "
-        >
+        <h1 class="student-data-title">
             Student Data
         </h1>
 
-        <p
-            style="
-                max-width:760px;
-                margin:0 0 40px;
-                color:#ead9d7;
-                font-size:1.08rem;
-                line-height:1.75;
-            "
-        >
-            This small classroom survey explores how students
-            respond to different types of horror, including
-            immediate danger, suspense, hidden threats, and
-            feelings of controlled stress.
+        <p class="student-data-intro">
+            I collected anonymous student responses to see
+            how actual viewers describe their reactions to
+            horror. The survey asked about instinctive choices,
+            scare preferences, hidden threats, physical
+            reactions, and memorable scenes.
         </p>
 
-        <div
-            style="
-                max-width:760px;
-                margin:0 0 32px;
-                padding:14px 18px;
-                color:#ff8b85;
-                background:rgba(255, 104, 96, 0.08);
-                border:1px solid rgba(255, 104, 96, 0.35);
-                border-radius:6px;
-                font-size:0.82rem;
-                font-weight:800;
-                letter-spacing:0.16em;
-                text-transform:uppercase;
-            "
-        >
-            DATA COLLECTION IN PROGRESS
+        <div class="student-data-status">
+            Final Survey Results ·
+            ${studentSurveyData.totalResponses} Responses
         </div>
 
         <section
+            class="student-data-section"
             aria-labelledby="aboutSurveyHeading"
-            style="
-                max-width:760px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 01 · About the Survey
             </p>
 
-            <h2
-                id="aboutSurveyHeading"
-                style="
-                    margin:0 0 18px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="aboutSurveyHeading">
                 An Original Look at Audience Responses
             </h2>
 
-            <p
-                style="
-                    margin:0;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                As an original primary source for The Horror Brain,
-                I collected anonymous student responses about horror
-                and suspense. The questions explore how participants
-                imagine responding to a threat, which scare techniques
-                affect them most, how they react when a threat remains
-                hidden, and how they describe their physical responses
-                to fear.
+            <p>
+                This survey became the original primary source
+                for <em>The Horror Brain</em>. I wanted to compare
+                the published research with the way students
+                actually describe their choices and reactions.
+                The results do not point to one universal fear
+                response, but they reveal several patterns.
             </p>
         </section>
 
         <section
-            aria-labelledby="currentResponsesHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                margin-bottom:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
+            class="student-data-section"
+            aria-labelledby="frequencyHeading"
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
-                02 · Current Responses
+            <p class="student-data-label">
+                02 · Horror-Viewing Frequency
             </p>
 
-            <h2
-                id="currentResponsesHeading"
-                style="
-                    margin:0 0 16px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
-                ${studentSurveyData.totalResponses} Anonymous Responses
+            <h2 id="frequencyHeading">
+                How Often Do Respondents Watch Horror?
             </h2>
 
-            <p
-                style="
-                    margin:0;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.7;
-                "
-            >
-                The results below represent the responses collected
-                so far. Because data collection is still in progress,
-                the totals, percentages, and patterns discussed on
-                this page may change as additional responses are added.
-            </p>
+            <div class="student-card-grid">
+                ${createSurveyCard(
+                    "PRETTY OFTEN",
+                    studentSurveyData
+                        .viewingFrequency
+                        .prettyOften,
+                    true
+                )}
+
+                ${createSurveyCard(
+                    "SOMETIMES",
+                    studentSurveyData
+                        .viewingFrequency
+                        .sometimes
+                )}
+
+                ${createSurveyCard(
+                    "ONLY AROUND HALLOWEEN",
+                    studentSurveyData
+                        .viewingFrequency
+                        .halloweenOnly
+                )}
+
+                ${createSurveyCard(
+                    "NEVER / AVOID HORROR",
+                    studentSurveyData
+                        .viewingFrequency
+                        .never
+                )}
+            </div>
         </section>
-                <section
+
+        <section
+            class="student-data-section"
             aria-labelledby="survivalChoiceHeading"
-            style="
-                max-width:760px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 03 · What Would You Do?
             </p>
 
-            <h2
-                id="survivalChoiceHeading"
-                style="
-                    margin:0 0 24px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="survivalChoiceHeading">
                 Facing an Immediate Threat
             </h2>
 
-            <div style="margin-bottom:26px;">
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
+            ${createSurveyBar(
+                "HIDE & STAY SILENT",
+                studentSurveyData.survivalChoice.hide
+            )}
+
+            ${createSurveyBar(
+                "GRAB PROTECTION & CONFRONT THE NOISE",
+                studentSurveyData.survivalChoice.confront,
+                true
+            )}
+
+            <figure class="student-graph">
+                <img
+                    src="./assets/SURVIVAL-CHOICE.png"
+                    alt="Google Forms chart showing a close split between 16 respondents who chose hiding and 14 respondents who chose confronting the noise."
                 >
-                    <div>
-                        <strong
-                            style="
-                                color:#ffffff;
-                                font-size:1.05rem;
-                            "
-                        >
-                            HIDE &amp; STAY SILENT
-                        </strong>
 
-                        <div
-                            style="
-                                margin-top:4px;
-                                color:#cbbbbb;
-                                font-size:0.9rem;
-                            "
-                        >
-                            ${studentSurveyData.survivalChoice.hide}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
+                <figcaption>
+                    Google Forms summary chart showing the
+                    close split between the two survival choices.
+                </figcaption>
+            </figure>
 
-                    <strong
-                        style="
-                            color:#ff6860;
-                            font-size:2rem;
-                        "
-                    >
-                        ${Math.round(
-                            studentSurveyData.survivalChoice.hide /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.survivalChoice.hide /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#ff6860;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
-            </div>
-
-            <div>
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
-                >
-                    <div>
-                        <strong
-                            style="
-                                color:#ffffff;
-                                font-size:1.05rem;
-                            "
-                        >
-                            GRAB PROTECTION &amp; CONFRONT THE NOISE
-                        </strong>
-
-                        <div
-                            style="
-                                margin-top:4px;
-                                color:#cbbbbb;
-                                font-size:0.9rem;
-                            "
-                        >
-                            ${studentSurveyData.survivalChoice.confront}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
-
-                    <strong
-                        style="
-                            color:#ff6860;
-                            font-size:2rem;
-                        "
-                    >
-                        ${Math.round(
-                            studentSurveyData.survivalChoice.confront /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.survivalChoice.confront /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#9b3734;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
-            </div>
-
-            <p
-                style="
-                    margin:24px 0 0;
-                    padding-top:18px;
-                    border-top:1px solid rgba(255,255,255,0.12);
-                    color:#cbbbbb;
-                    font-size:0.95rem;
-                    line-height:1.6;
-                "
-            >
-                Concealment was the most common hypothetical
-                response in the current sample.
+            <p class="student-analysis">
+                This was much closer than I expected. Hiding
+                came out ahead, but only two responses separated
+                the choices. The opening decision in the game
+                reflects a genuine split in how viewers imagine
+                reacting to danger.
             </p>
         </section>
 
         <section
+            class="student-data-section"
             aria-labelledby="scareTypeHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
-                04 · What Kind of Scare Affects You Most?
+            <p class="student-data-label">
+                04 · What Actually Scares Them?
             </p>
 
-            <h2
-                id="scareTypeHeading"
-                style="
-                    margin:0 0 24px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
-                Different Techniques, Different Reactions
+            <h2 id="scareTypeHeading">
+                Immediate Shock vs. Slow-Burn Suspense
             </h2>
 
-            <div style="margin-bottom:22px;">
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
-                >
-                    <div>
-                        <strong style="color:#ffffff; font-size:1.05rem;">
-                            JUMP SCARES &amp; LOUD AUDIO
-                        </strong>
+            ${createSurveyBar(
+                "JUMP SCARES & LOUD AUDIO",
+                studentSurveyData.scareType.jumpScares
+            )}
 
-                        <div style="margin-top:4px; color:#cbbbbb; font-size:0.9rem;">
-                            ${studentSurveyData.scareType.jumpScares}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
+            ${createSurveyBar(
+                "SLOW-BURN SUSPENSE & HIDDEN THREATS",
+                studentSurveyData.scareType.slowBurn,
+                true
+            )}
 
-                    <strong style="color:#ff6860; font-size:2rem;">
-                        ${Math.round(
-                            studentSurveyData.scareType.jumpScares /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
+            <div class="student-card-grid">
+                ${createSurveyCard(
+                    "BOTH EQUALLY",
+                    studentSurveyData.scareType.both
+                )}
 
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.scareType.jumpScares /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#ff6860;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
+                ${createSurveyCard(
+                    "NEITHER",
+                    studentSurveyData.scareType.neither
+                )}
             </div>
 
-            <div style="margin-bottom:22px;">
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
+            <figure class="student-graph">
+                <img
+                    src="./assets/SCARE-TYPE.png"
+                    alt="Google Forms chart showing jump scares at 33.3 percent, slow-burn suspense at 30 percent, both equally at 23.3 percent, and neither at 13.3 percent."
                 >
-                    <div>
-                        <strong style="color:#ffffff; font-size:1.05rem;">
-                            SLOW-BURN SUSPENSE &amp; HIDDEN THREATS
-                        </strong>
 
-                        <div style="margin-top:4px; color:#cbbbbb; font-size:0.9rem;">
-                            ${studentSurveyData.scareType.slowBurn}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
+                <figcaption>
+                    Google Forms summary chart showing the
+                    distribution of scare preferences.
+                </figcaption>
+            </figure>
 
-                    <strong style="color:#ff6860; font-size:2rem;">
-                        ${Math.round(
-                            studentSurveyData.scareType.slowBurn /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.scareType.slowBurn /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#9b3734;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
-            </div>
-
-            <div
-                style="
-                    display:grid;
-                    grid-template-columns:repeat(2, minmax(0, 1fr));
-                    gap:12px;
-                    margin-top:24px;
-                "
-            >
-                <div
-                    style="
-                        padding:16px;
-                        background:rgba(255,255,255,0.04);
-                        border:1px solid rgba(255,255,255,0.1);
-                        border-radius:6px;
-                    "
-                >
-                    <div style="color:#ff6860; font-size:1.5rem; font-weight:800;">
-                        ${Math.round(
-                            studentSurveyData.scareType.both /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </div>
-
-                    <div style="margin-top:4px; color:#ffffff; font-weight:700;">
-                        BOTH EQUALLY
-                    </div>
-
-                    <div style="margin-top:3px; color:#cbbbbb; font-size:0.85rem;">
-                        ${studentSurveyData.scareType.both}
-                        of ${studentSurveyData.totalResponses}
-                    </div>
-                </div>
-
-                <div
-                    style="
-                        padding:16px;
-                        background:rgba(255,255,255,0.04);
-                        border:1px solid rgba(255,255,255,0.1);
-                        border-radius:6px;
-                    "
-                >
-                    <div style="color:#ff6860; font-size:1.5rem; font-weight:800;">
-                        ${Math.round(
-                            studentSurveyData.scareType.neither /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </div>
-
-                    <div style="margin-top:4px; color:#ffffff; font-weight:700;">
-                        NEITHER
-                    </div>
-
-                    <div style="margin-top:3px; color:#cbbbbb; font-size:0.85rem;">
-                        ${studentSurveyData.scareType.neither}
-                        of ${studentSurveyData.totalResponses}
-                    </div>
-                </div>
-            </div>
+            <p class="student-analysis">
+                Jump scares came out on top by only one
+                response. Slow-burn suspense was almost equally
+                common, so one technique was not clearly more
+                effective than the other.
+            </p>
         </section>
-                <section
+
+        <section
+            class="student-data-section"
             aria-labelledby="hiddenThreatHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
-                05 · When the Threat Is Hidden
+            <p class="student-data-label">
+                05 · When the Threat Stays Hidden
             </p>
 
-            <h2
-                id="hiddenThreatHeading"
-                style="
-                    margin:0 0 24px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="hiddenThreatHeading">
                 Waiting Changes the Response
             </h2>
 
-            <div style="margin-bottom:26px;">
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
-                >
-                    <div>
-                        <strong style="color:#ffffff; font-size:1.05rem;">
-                            PREDICTION-FOCUSED
-                        </strong>
+            ${createSurveyBar(
+                "HYPER-FOCUSED & PREDICTING",
+                studentSurveyData
+                    .hiddenThreatReaction
+                    .predictionFocused
+            )}
 
-                        <div
-                            style="
-                                margin-top:4px;
-                                color:#cbbbbb;
-                                font-size:0.9rem;
-                            "
-                        >
-                            ${studentSurveyData.hiddenThreatReaction.predictionFocused}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
+            ${createSurveyBar(
+                "STRESSED ENOUGH TO LOOK AWAY",
+                studentSurveyData
+                    .hiddenThreatReaction
+                    .lookedAway,
+                true
+            )}
 
-                    <strong style="color:#ff6860; font-size:2rem;">
-                        ${Math.round(
-                            studentSurveyData.hiddenThreatReaction.predictionFocused /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
+            <div class="student-card-grid">
+                ${createSurveyCard(
+                    "CALM / UNAFFECTED",
+                    studentSurveyData
+                        .hiddenThreatReaction
+                        .calm
+                )}
 
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.hiddenThreatReaction.predictionFocused /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#ff6860;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
+                ${createSurveyCard(
+                    "BORED",
+                    studentSurveyData
+                        .hiddenThreatReaction
+                        .bored
+                )}
             </div>
 
-            <div>
-                <div
-                    style="
-                        display:flex;
-                        justify-content:space-between;
-                        gap:20px;
-                        align-items:flex-end;
-                        margin-bottom:8px;
-                    "
-                >
-                    <div>
-                        <strong style="color:#ffffff; font-size:1.05rem;">
-                            STRESSED ENOUGH TO LOOK AWAY
-                        </strong>
+            <figure class="student-graph">
+               <img
+    src="./assets/HIDDEN-THREAT.png"
+    alt="Google Forms chart showing 53.3 percent became hyper-focused and tried to predict what would happen next, 26.7 percent became stressed enough to look away, 13.3 percent stayed calm, and 6.7 percent became bored."
+>
 
-                        <div
-                            style="
-                                margin-top:4px;
-                                color:#cbbbbb;
-                                font-size:0.9rem;
-                            "
-                        >
-                            ${studentSurveyData.hiddenThreatReaction.lookedAway}
-                            of ${studentSurveyData.totalResponses}
-                            responses
-                        </div>
-                    </div>
+                <figcaption>
+                    Google Forms summary chart comparing
+                    reactions to threats hidden by silence,
+                    shadows, or incomplete information.
+                </figcaption>
+            </figure>
 
-                    <strong style="color:#ff6860; font-size:2rem;">
-                        ${Math.round(
-                            studentSurveyData.hiddenThreatReaction.lookedAway /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </strong>
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    style="
-                        height:10px;
-                        overflow:hidden;
-                        background:#301415;
-                        border-radius:999px;
-                    "
-                >
-                    <div
-                        style="
-                            width:${Math.round(
-                                studentSurveyData.hiddenThreatReaction.lookedAway /
-                                studentSurveyData.totalResponses * 100
-                            )}%;
-                            height:100%;
-                            background:#9b3734;
-                            border-radius:999px;
-                        "
-                    ></div>
-                </div>
-            </div>
-
-            <p
-                style="
-                    margin:24px 0 0;
-                    padding-top:18px;
-                    border-top:1px solid rgba(255,255,255,0.12);
-                    color:#cbbbbb;
-                    font-size:0.95rem;
-                    line-height:1.6;
-                "
-            >
-                Most respondents described focusing closely on
-                what might happen next when the threat remained hidden.
+            <p class="student-analysis">
+                More than half of respondents became
+                hyper-focused on predicting what would happen
+                next. This directly connects to the Thriller
+                Brain research on uncertainty and anticipation.
             </p>
         </section>
-            
-         <section
+
+        <section
+            class="student-data-section"
             aria-labelledby="safeStressHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 06 · Horror as Safe Stress
             </p>
 
-            <h2
-                id="safeStressHeading"
-                style="
-                    margin:0 0 22px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="safeStressHeading">
                 Can Fear Feel Controlled?
             </h2>
 
@@ -11958,8 +12020,8 @@ studentDataPage.innerHTML = `
                 style="
                     padding:26px;
                     text-align:center;
-                    background:rgba(255, 104, 96, 0.07);
-                    border:1px solid rgba(255, 104, 96, 0.18);
+                    background:rgba(255,104,96,0.07);
+                    border:1px solid rgba(255,104,96,0.18);
                     border-radius:6px;
                 "
             >
@@ -11971,15 +12033,7 @@ studentDataPage.innerHTML = `
                         line-height:1;
                     "
                 >
-                    ${
-                        (
-                            studentSurveyData.safeStressRatings.reduce(
-                                (total, rating) => total + rating,
-                                0
-                            ) /
-                            studentSurveyData.safeStressRatings.length
-                        ).toFixed(1)
-                    } / 5
+                    ${safeStressAverage} / 5
                 </div>
 
                 <div
@@ -11996,637 +12050,311 @@ studentDataPage.innerHTML = `
                 </div>
             </div>
 
-            <div
-                style="
-                    margin-top:18px;
-                    padding:16px;
-                    text-align:center;
-                    background:rgba(255,255,255,0.04);
-                    border-radius:6px;
-                "
-            >
-                <span
-                    style="
-                        color:#cbbbbb;
-                        font-size:0.9rem;
-                    "
-                >
-                    Current ratings
-                </span>
-
-                <div
-                    style="
-                        margin-top:6px;
-                        color:#ffffff;
-                        font-size:1.15rem;
-                        font-weight:700;
-                        letter-spacing:0.12em;
-                    "
-                >
-                    ${studentSurveyData.safeStressRatings.join(" · ")}
-                </div>
-            </div>
-
-            <p
-                style="
-                    margin:20px 0 0;
-                    color:#cbbbbb;
-                    font-size:0.95rem;
-                    line-height:1.65;
-                "
-            >
-                Students rated how strongly they agreed that horror
-                can provide a safe way to experience stress or
-                adrenaline.
+            <p class="student-analysis">
+                60% selected a rating of 4 or 5, suggesting
+                that controlled stress or adrenaline is part
+                of horror's appeal for many respondents.
             </p>
         </section>
 
-                       <section
+        <section
+            class="student-data-section"
             aria-labelledby="physicalReactionHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 07 · Physical Reactions
             </p>
 
-            <h2
-                id="physicalReactionHeading"
-                style="
-                    margin:0 0 24px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="physicalReactionHeading">
                 Fear Shows Up in the Body
             </h2>
 
-            <div
-                style="
-                    display:grid;
-                    grid-template-columns:repeat(
-                        auto-fit,
-                        minmax(180px, 1fr)
-                    );
-                    gap:12px;
-                "
-            >
-                <div
-                    style="
-                        padding:20px;
-                        background:rgba(255,104,96,0.08);
-                        border:1px solid rgba(255,104,96,0.22);
-                        border-radius:6px;
-                    "
-                >
-                    <div
-                        style="
-                            color:#ff6860;
-                            font-size:2rem;
-                            font-weight:900;
-                        "
-                    >
-                        ${Math.round(
-                            studentSurveyData.physicalReaction.flinching /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </div>
+            <div class="student-card-grid">
+                ${createSurveyCard(
+                    "JUMPING / FLINCHING",
+                    studentSurveyData
+                        .physicalReaction
+                        .flinching,
+                    true
+                )}
 
-                    <div
-                        style="
-                            margin-top:6px;
-                            color:#ffffff;
-                            font-size:0.95rem;
-                            font-weight:800;
-                        "
-                    >
-                        JUMPING / FLINCHING
-                    </div>
+                ${createSurveyCard(
+                    "TENSING / HOLDING BREATH",
+                    studentSurveyData
+                        .physicalReaction
+                        .tension
+                )}
 
-                    <div
-                        style="
-                            margin-top:5px;
-                            color:#cbbbbb;
-                            font-size:0.85rem;
-                        "
-                    >
-                        ${studentSurveyData.physicalReaction.flinching}
-                        of ${studentSurveyData.totalResponses}
-                    </div>
-                </div>
+                ${createSurveyCard(
+                    "HEART RACING / ADRENALINE",
+                    studentSurveyData
+                        .physicalReaction
+                        .adrenaline
+                )}
 
-                <div
-                    style="
-                        padding:20px;
-                        background:rgba(255,255,255,0.04);
-                        border:1px solid rgba(255,255,255,0.1);
-                        border-radius:6px;
-                    "
-                >
-                    <div
-                        style="
-                            color:#ff6860;
-                            font-size:2rem;
-                            font-weight:900;
-                        "
-                    >
-                        ${Math.round(
-                            studentSurveyData.physicalReaction.chills /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </div>
+                ${createSurveyCard(
+                    "SWEATY PALMS / CHILLS",
+                    studentSurveyData
+                        .physicalReaction
+                        .chills
+                )}
 
-                    <div
-                        style="
-                            margin-top:6px;
-                            color:#ffffff;
-                            font-size:0.95rem;
-                            font-weight:800;
-                        "
-                    >
-                        SWEATY PALMS / CHILLS
-                    </div>
-
-                    <div
-                        style="
-                            margin-top:5px;
-                            color:#cbbbbb;
-                            font-size:0.85rem;
-                        "
-                    >
-                        ${studentSurveyData.physicalReaction.chills}
-                        of ${studentSurveyData.totalResponses}
-                    </div>
-                </div>
-
-                <div
-                    style="
-                        padding:20px;
-                        background:rgba(255,255,255,0.04);
-                        border:1px solid rgba(255,255,255,0.1);
-                        border-radius:6px;
-                    "
-                >
-                    <div
-                        style="
-                            color:#ff6860;
-                            font-size:2rem;
-                            font-weight:900;
-                        "
-                    >
-                        ${Math.round(
-                            studentSurveyData.physicalReaction.tension /
-                            studentSurveyData.totalResponses * 100
-                        )}%
-                    </div>
-
-                    <div
-                        style="
-                            margin-top:6px;
-                            color:#ffffff;
-                            font-size:0.95rem;
-                            font-weight:800;
-                        "
-                    >
-                        TENSING / HOLDING BREATH
-                    </div>
-
-                    <div
-                        style="
-                            margin-top:5px;
-                            color:#cbbbbb;
-                            font-size:0.85rem;
-                        "
-                    >
-                        ${studentSurveyData.physicalReaction.tension}
-                        of ${studentSurveyData.totalResponses}
-                    </div>
-                </div>
+                ${createSurveyCard(
+                    "STAYED RELAXED",
+                    studentSurveyData
+                        .physicalReaction
+                        .relaxed
+                )}
             </div>
 
-            <p
-                style="
-                    margin:20px 0 0;
-                    color:#cbbbbb;
-                    font-size:0.95rem;
-                    line-height:1.65;
-                "
-            >
-                Jumping or flinching was the most commonly reported
-                physical reaction in the current responses.
+            <p class="student-analysis">
+                Physical reactions varied, but jumping or
+                flinching was reported most often.
             </p>
         </section>
-         <section
-            aria-labelledby="memorableMomentsHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:24px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
+
+        <section
+            class="student-data-section"
+            aria-labelledby="responseFilesHeading"
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
-                08 · Memorable Horror Moments
+            <p class="student-data-label">
+                08 · From the Response Files
             </p>
 
-            <h2
-                id="memorableMomentsHeading"
-                style="
-                    margin:0 0 18px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
-                Which Horror Moments Stayed With Viewers?
+            <h2 id="responseFilesHeading">
+                Different Movies, Similar Sources of Fear
             </h2>
 
+            <p>
+                Students did not all name the same movie, but
+                I noticed that the reasons behind their answers
+                often overlapped.
+            </p>
+
+            <article class="student-quote-group">
+                <p class="student-quote-heading">
+                    Similarity 01 · Searching for a Hidden Threat
+                </p>
+
+                <blockquote class="student-quote">
+                    “The Invisible Man has scenes in it where
+                    there was nothing going on but I still
+                    wanted to look around the screen for
+                    something.”
+                </blockquote>
+
+                <blockquote class="student-quote secondary">
+                    “There is a scene in Hereditary where the
+                    mom is on the ceiling. I didn't notice her
+                    there at first which made it feel so much
+                    scarier.”
+                </blockquote>
+
+                <p class="student-quote-analysis">
+                    Both responses show how partially hidden
+                    danger can make viewers actively search
+                    for a threat.
+                </p>
+            </article>
+
+            <article class="student-quote-group">
+                <p class="student-quote-heading">
+                    Similarity 02 · When the Threat Feels Possible
+                </p>
+
+                <blockquote class="student-quote">
+                    “Something that really scared me was
+                    The Strangers because what happened there
+                    could actually happen in real life.”
+                </blockquote>
+
+                <blockquote class="student-quote secondary">
+                    “In the first Scream movie, the girl died
+                    in the garage door. It stuck with me because
+                    it was unexpected, but it also seemed like
+                    it could happen to me.”
+                </blockquote>
+
+                <p class="student-quote-analysis">
+                    In both responses, the threat became more
+                    memorable because the danger felt possible.
+                </p>
+            </article>
+
+            <article class="student-quote-group">
+                <p class="student-quote-heading">
+                    Similarity 03 · Sound, Silence, and Atmosphere
+                </p>
+
+                <blockquote class="student-quote">
+                    “A Quiet Place was a movie that stuck with me
+                    because even making a super small sound could
+                    put everyone in serious danger. It made me
+                    feel like I couldn't make noise either.”
+                </blockquote>
+
+                <blockquote class="student-quote secondary">
+                    “The movie Sinister, specifically the tapes,
+                    was something that stuck with me. It was
+                    mainly the music and how the videos looked
+                    that made it pretty disturbing.”
+                </blockquote>
+
+                <p class="student-quote-analysis">
+                    These responses show that both silence and
+                    disturbing sound can shape fear.
+                </p>
+            </article>
+
             <p
-                style="
-                    margin:0 0 18px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.7;
-                "
+                class="student-callout"
+                style="margin-top:22px;"
             >
-                In their open-ended responses, students mentioned
-                memorable moments from films including
-                <em>It</em>, <em>The Ring</em>, <em>Scream</em>,
-                and <em>Cobweb</em>.
+                <strong>What stood out to me:</strong>
+                the movies were different, but the reasons
+                behind the fear often overlapped. Hidden danger,
+                realism, sound, and silence appeared across
+                several responses.
             </p>
 
             <p
                 style="
-                    margin:0 0 18px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.7;
+                    margin:14px 0 0;
+                    color:#a99a98;
+                    font-size:0.82rem;
+                    line-height:1.55;
                 "
             >
-                The responses included moments involving unexpected
-                appearances, suspense before a revelation, threatening
-                events in ordinary or plausible settings, and memorable
-                moments of violence.
-            </p>
-
-            <p
-                style="
-                    margin:0 0 20px;
-                    padding:18px;
-                    background:rgba(255, 104, 96, 0.08);
-                    border-left:3px solid #ff6860;
-                    color:#ffffff;
-                    font-size:1.05rem;
-                    line-height:1.7;
-                "
-            >
-                <strong>One response pattern stood out:</strong>
-                two of the five respondents independently mentioned
-                the same basement scene from <em>Scream</em>. It was
-                the only specific scene repeated across the current
-                open-ended responses.
-            </p>
-
-            <p
-                style="
-                    margin:0;
-                    padding-top:18px;
-                    border-top:1px solid rgba(255,255,255,0.12);
-                    color:#cbbbbb;
-                    font-size:0.98rem;
-                    line-height:1.7;
-                "
-            >
-                These responses suggest that memorable horror does not
-                depend on only one technique. Different viewers recalled
-                sudden scares, sustained suspense, threatening situations,
-                and intense moments for different reasons.
+                Quotes are anonymous and reproduced from the
+                classroom survey. Minor punctuation and
+                capitalization were adjusted for readability
+                without changing their meaning.
             </p>
         </section>
-                <section
+
+        <section
+            class="student-data-section"
             aria-labelledby="responsesSuggestHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:28px;
-                background:rgba(0, 0, 0, 0.45);
-                border:1px solid rgba(255, 104, 96, 0.4);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 09 · What the Responses Suggest
             </p>
 
-            <h2
-                id="responsesSuggestHeading"
-                style="
-                    margin:0 0 18px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="responsesSuggestHeading">
                 Fear Does Not Create Just One Kind of Response
             </h2>
 
-            <p
-                style="
-                    margin:0 0 18px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                One of the clearest patterns in the current responses
-                is that choosing what to do during a frightening
-                situation is not necessarily the same as identifying
-                which horror technique feels most effective.
+            <p>
+                What stood out to me is how much the responses
+                overlap. Hiding led by only two responses, while
+                jump scares led slow-burn suspense by only one.
+                That makes Slasher Brain and Thriller Brain feel
+                less like two completely separate types of people
+                and more like different reactions that can exist
+                within the same person.
             </p>
 
-            <p
-                style="
-                    margin:0 0 18px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                Four out of five respondents chose to hide rather than
-                confront the threat. However, jump scares and loud audio
-                spikes were still the most commonly selected individual
-                scare trigger, chosen by two of the five respondents.
-                This suggests that a viewer's imagined survival strategy
-                may not perfectly match the technique that affects that
-                viewer most.
-            </p>
-
-            <p
-                style="
-                    margin:0 0 18px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                The hidden-threat responses add another layer to this
-                comparison. Three of the five respondents described
-                becoming highly focused on predicting what would happen
-                next when a threat could not be seen. This pattern can
-                be considered alongside the Thriller Brain research on
-                uncertainty, anticipation, and continued prediction.
-            </p>
-
-            <p
-                style="
-                    margin:0;
-                    padding:20px;
-                    background:rgba(255, 104, 96, 0.08);
-                    border-left:3px solid #ff6860;
-                    color:#ffffff;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
+            <p class="student-callout">
                 <strong>What this adds to The Horror Brain:</strong>
-                the current responses support exploring fear as a varied
-                experience rather than a single reaction. Immediate
-                scares, anticipation, behavioral choices, and physical
-                reactions can overlap without affecting every viewer in
-                exactly the same way.
+                fear is not one universal response. Immediate
+                scares, prolonged uncertainty, behavioral choices,
+                physical reactions, and personal memories can
+                overlap while affecting viewers differently.
             </p>
         </section>
-                <section
+
+        <section
+            class="student-data-section"
             aria-labelledby="resultsNoteHeading"
-            style="
-                max-width:760px;
-                margin-top:24px;
-                padding:28px;
-                background:rgba(0, 0, 0, 0.35);
-                border:1px solid rgba(255, 104, 96, 0.3);
-                border-left:4px solid #ff6860;
-                border-radius:6px;
-            "
         >
-            <p
-                style="
-                    margin:0 0 8px;
-                    color:#ff6860;
-                    font-size:0.78rem;
-                    font-weight:800;
-                    letter-spacing:0.18em;
-                    text-transform:uppercase;
-                "
-            >
+            <p class="student-data-label">
                 10 · A Note About These Results
             </p>
 
-            <h2
-                id="resultsNoteHeading"
-                style="
-                    margin:0 0 18px;
-                    color:#ffffff;
-                    font-size:1.5rem;
-                "
-            >
+            <h2 id="resultsNoteHeading">
                 This Is an Exploratory Snapshot
             </h2>
 
-            <p
-                style="
-                    margin:0 0 16px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                These results come from a small convenience sample
-                that currently includes
-                <strong style="color:#ffffff;">
-                    ${studentSurveyData.totalResponses} anonymous responses.
+            <p>
+                These results come from a convenience sample of
+                <strong>
+                    ${studentSurveyData.totalResponses}
+                    anonymous responses.
                 </strong>
-                The survey was created as an original primary source
-                for this project to explore how a small group of viewers
-                describes its reactions to horror and suspense.
+                The survey was created as an original primary
+                source for this project.
             </p>
 
-            <p
-                style="
-                    margin:0 0 16px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                The responses are self-reported, which means they
-                describe what participants remember, notice, or believe
-                about their own reactions rather than directly measuring
-                physiological or neurological responses.
+            <p>
+                The responses are self-reported. They describe
+                what participants remember, notice, or believe
+                about their reactions rather than directly
+                measuring physiological or neurological responses.
             </p>
 
-            <p
-                style="
-                    margin:0 0 20px;
-                    color:#ead9d7;
-                    font-size:1.05rem;
-                    line-height:1.75;
-                "
-            >
-                Because the current sample is small, these results
-                should not be treated as representative of all horror
-                audiences. Instead, they provide exploratory data that
-                can be considered alongside the published research and
-                the interactive choices in The Horror Brain.
-            </p>
-
-            <p
-                style="
-                    margin:0;
-                    padding:18px;
-                    background:rgba(255, 104, 96, 0.08);
-                    border-left:3px solid #ff6860;
-                    color:#ffffff;
-                    font-size:1rem;
-                    line-height:1.7;
-                "
-            >
-                <strong>Data collection is still in progress.</strong>
-                The percentages and interpretation on this page may
-                change if additional responses are added.
+            <p>
+                The sample should not be treated as representative
+                of every horror audience. Instead, it offers an
+                exploratory comparison alongside the published
+                research and interactive choices in
+                <em>The Horror Brain</em>.
             </p>
         </section>
-                <nav
+
+        <nav
+            class="student-data-actions"
             aria-label="Student Data navigation"
-            style="
-                max-width:760px;
-                margin-top:36px;
-                padding-top:28px;
-                border-top:1px solid rgba(255,255,255,0.14);
-                display:flex;
-                flex-wrap:wrap;
-                gap:14px;
-            "
         >
             <button
                 id="studentDataReturnHome"
+                class="student-data-button"
                 type="button"
-                onmouseenter="
-    this.style.background='#a20d0d';
-    this.style.boxShadow='0 0 14px rgba(255,50,50,0.8), 0 0 30px rgba(255,0,0,0.5)';
-    this.style.transform='translateY(-2px)';
-"
-onmouseleave="
-    this.style.background='#6d0808';
-    this.style.boxShadow='0 0 10px rgba(255,0,0,0.25)';
-    this.style.transform='translateY(0)';
-"
-                style="
-    flex:1 1 220px;
-    padding:15px 22px;
-    color:#ffffff;
-    background:#6d0808;
-    border:1px solid #ff5555;
-    border-radius:4px;
-    font-weight:800;
-    letter-spacing:0.08em;
-    cursor:pointer;
-    box-shadow:0 0 10px rgba(255,0,0,0.25);
-    transition:
-        background 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-         "
             >
                 RETURN HOME
             </button>
 
             <button
                 id="studentDataContinueReferences"
+                class="student-data-button"
                 type="button"
-                onmouseenter="
-    this.style.background='#a20d0d';
-    this.style.boxShadow='0 0 14px rgba(255,50,50,0.8), 0 0 30px rgba(255,0,0,0.5)';
-    this.style.transform='translateY(-2px)';
-"
-onmouseleave="
-    this.style.background='#6d0808';
-    this.style.boxShadow='0 0 10px rgba(255,0,0,0.25)';
-    this.style.transform='translateY(0)';
-"
-                style="
-    flex:1 1 260px;
-    padding:15px 22px;
-    color:#ffffff;
-    background:#6d0808;
-    border:1px solid #ff5555;
-    border-radius:4px;
-    font-weight:800;
-    letter-spacing:0.08em;
-    cursor:pointer;
-    box-shadow:0 0 10px rgba(255,0,0,0.25);
-    transition:
-        background 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-"
             >
                 CONTINUE TO REFERENCES →
             </button>
         </nav>
+
     </main>
 `;
+
 
 document.body.appendChild(
     studentDataPage
 );
 
+
 function showStudentDataPage() {
-    slasherResearchPage.style.display = "none";
-    thrillerResearchPage.style.display = "none";
-    sourcesPage.style.display = "none";
+    slasherResearchPage.style.display =
+        "none";
 
-    studentDataPage.style.display = "block";
-    studentDataPage.style.overflowY = "auto";
-    studentDataPage.style.touchAction = "pan-y";
-    studentDataPage.scrollTop = 0;
+    thrillerResearchPage.style.display =
+        "none";
 
-    gameState = "studentData";
+    sourcesPage.style.display =
+        "none";
+
+    studentDataPage.style.display =
+        "block";
+
+    studentDataPage.style.overflowY =
+        "auto";
+
+    studentDataPage.style.touchAction =
+        "pan-y";
+
+    studentDataPage.scrollTop =
+        0;
+
+    gameState =
+        "studentData";
 }
 // ==========================================================
 // STUDENT DATA NAVIGATION
@@ -13110,22 +12838,6 @@ if (openStudentDataFromSlasher) {
         "all 0.15s ease";
 }
 
-if (openStudentDataFromSlasher) {
-
-    openStudentDataFromSlasher.addEventListener(
-        "click",
-        () => {
-
-            fadeToBlack(
-                () => {
-                    showStudentDataPage();
-                }
-            );
-
-        }
-    );
-    
-}
 
 
 
@@ -13360,12 +13072,10 @@ slasherSourcesButton.addEventListener(
 const openingScreen =
     document.createElement("section");
 
-
 openingScreen.setAttribute(
     "aria-label",
     "The Horror Brain homepage"
 );
-
 
 openingScreen.style.position =
     "fixed";
@@ -13397,8 +13107,7 @@ openingScreen.style.color =
 openingScreen.style.fontFamily =
     "Arial, Helvetica, sans-serif";
 
-openingScreen.style.background =
-    `
+openingScreen.style.background = `
     radial-gradient(
         circle at 50% 12%,
         rgba(118, 10, 8, 0.26),
@@ -13410,303 +13119,216 @@ openingScreen.style.background =
         #130202 58%,
         #2a0504 100%
     )
-    `;
-
+`;
 
 openingScreen.innerHTML = `
-
     <style>
-
         .hb-home {
-            width: min(980px, calc(100% - 48px));
-            margin: 0 auto;
-            padding: 62px 0 76px;
+            width:min(980px, calc(100% - 48px));
+            margin:0 auto;
+            padding:52px 0 70px;
         }
-
 
         .hb-hero {
-            max-width: 820px;
-            margin: 0 auto 48px;
-            text-align: center;
+            max-width:820px;
+            margin:0 auto 34px;
+            text-align:center;
         }
-
 
         .hb-kicker {
-            margin-bottom: 15px;
-
-            color: #ff6860;
-
-            font-size: 0.75rem;
-            font-weight: 800;
-
-            letter-spacing: 0.27em;
-            text-transform: uppercase;
+            margin-bottom:13px;
+            color:#ff6860;
+            font-size:0.75rem;
+            font-weight:800;
+            letter-spacing:0.27em;
+            text-transform:uppercase;
         }
-
 
         .hb-title {
-            margin: 0;
-
-            color: #ffffff;
-
-            font-size: clamp(3.7rem, 10vw, 7.5rem);
-            line-height: 0.88;
-
-            letter-spacing: -0.045em;
-            text-transform: uppercase;
+            margin:0;
+            color:#ffffff;
+            font-size:clamp(3.7rem, 10vw, 7.5rem);
+            line-height:0.88;
+            letter-spacing:-0.045em;
+            text-transform:uppercase;
 
             text-shadow:
-                0 0 17px rgba(255, 0, 0, 0.34),
-                0 18px 55px rgba(0, 0, 0, 0.92);
+                0 0 17px rgba(255,0,0,0.34),
+                0 18px 55px rgba(0,0,0,0.92);
         }
-
 
         .hb-question {
-            margin: 30px 0 22px;
-
-            color: #ff817a;
-
-            font-size: clamp(1.25rem, 3vw, 1.8rem);
-            font-weight: 800;
-
-            line-height: 1.35;
+            margin:25px 0 18px;
+            color:#ff817a;
+            font-size:clamp(1.25rem, 3vw, 1.8rem);
+            font-weight:800;
+            line-height:1.35;
         }
-
 
         .hb-lead {
-            max-width: 770px;
-            margin: 0 auto;
-
-            color: #ead9d7;
-
-            font-size: 1.08rem;
-            line-height: 1.75;
+            max-width:740px;
+            margin:0 auto;
+            color:#ead9d7;
+            font-size:1.05rem;
+            line-height:1.7;
         }
 
+        .hb-credit {
+            margin-top:17px;
+            color:#aa9694;
+            font-size:0.75rem;
+            font-weight:700;
+            letter-spacing:0.14em;
+            text-transform:uppercase;
+        }
 
         .hb-section {
-            padding: 34px 0;
-
+            padding:28px 0;
             border-top:
-                1px solid rgba(255, 255, 255, 0.13);
+                1px solid rgba(255,255,255,0.13);
         }
-
 
         .hb-label {
-            margin-bottom: 10px;
-
-            color: #ff655d;
-
-            font-size: 0.74rem;
-            font-weight: 900;
-
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
+            margin-bottom:9px;
+            color:#ff655d;
+            font-size:0.74rem;
+            font-weight:900;
+            letter-spacing:0.2em;
+            text-transform:uppercase;
         }
-
 
         .hb-section h2 {
-            max-width: 850px;
-            margin: 0 0 18px;
-
-            color: #ffffff;
-
-            font-size: clamp(1.65rem, 4vw, 2.5rem);
-            line-height: 1.2;
+            max-width:850px;
+            margin:0 0 14px;
+            color:#ffffff;
+            font-size:clamp(1.55rem, 4vw, 2.3rem);
+            line-height:1.2;
         }
-
 
         .hb-section p {
-            max-width: 840px;
-            margin: 0 0 17px;
-
-            color: #e5d3d1;
-
-            font-size: 1.02rem;
-            line-height: 1.72;
+            max-width:840px;
+            margin:0;
+            color:#e5d3d1;
+            font-size:1rem;
+            line-height:1.68;
         }
-
-
-        .hb-section p:last-child {
-            margin-bottom: 0;
-        }
-
 
         .hb-guiding-question {
-            margin-top: 26px;
-            padding: 25px;
-
-            background:
-                rgba(10, 0, 0, 0.53);
-
-            border-left:
-                4px solid #ff443c;
+            margin-top:20px;
+            padding:22px;
+            background:rgba(10,0,0,0.53);
+            border-left:4px solid #ff443c;
 
             box-shadow:
-                0 13px 36px rgba(0, 0, 0, 0.27);
+                0 13px 36px rgba(0,0,0,0.27);
         }
-
 
         .hb-guiding-question strong {
-            display: block;
-
-            color: #ffffff;
-
-            font-size: clamp(1.15rem, 3vw, 1.5rem);
-            line-height: 1.5;
+            display:block;
+            color:#ffffff;
+            font-size:clamp(1.08rem, 3vw, 1.4rem);
+            line-height:1.5;
         }
 
+        .hb-diagnostic {
+            margin-top:19px;
+            padding:14px 18px;
+            color:#ff817a;
+            background:rgba(255,70,60,0.06);
+            border:
+                1px solid rgba(255,90,80,0.25);
+            border-radius:5px;
+            font-size:0.74rem;
+            font-weight:900;
+            letter-spacing:0.18em;
+            text-transform:uppercase;
+        }
 
         .hb-discovery-grid {
-            display: grid;
-
+            display:grid;
             grid-template-columns:
                 repeat(3, minmax(0, 1fr));
-
-            gap: 16px;
-
-            margin-top: 26px;
+            gap:13px;
+            margin-top:20px;
         }
-
 
         .hb-discovery-card {
-            padding: 21px;
-
-            background:
-                rgba(8, 0, 0, 0.46);
-
-            border-top:
-                2px solid #9c302a;
+            padding:18px;
+            background:rgba(8,0,0,0.46);
+            border-top:2px solid #9c302a;
         }
-
 
         .hb-card-number {
-            margin-bottom: 9px;
-
-            color: #ff5d55;
-
-            font-size: 0.74rem;
-            font-weight: 900;
-
-            letter-spacing: 0.18em;
+            margin-bottom:7px;
+            color:#ff5d55;
+            font-size:0.72rem;
+            font-weight:900;
+            letter-spacing:0.18em;
         }
-
 
         .hb-discovery-card h3 {
-            margin: 0 0 8px;
-
-            color: #ffffff;
-
-            font-size: 1.08rem;
+            margin:0 0 7px;
+            color:#ffffff;
+            font-size:1.05rem;
         }
-
 
         .hb-discovery-card p {
-            margin: 0;
-
-            color: #cfbfbd;
-
-            font-size: 0.92rem;
-            line-height: 1.58;
+            margin:0;
+            color:#cfbfbd;
+            font-size:0.9rem;
+            line-height:1.52;
         }
-
 
         .hb-controls {
-            display: grid;
-
+            display:grid;
             grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            gap: 13px;
-
-            margin-top: 24px;
+                repeat(3, minmax(0, 1fr));
+            gap:11px;
+            margin-top:19px;
         }
-
 
         .hb-control {
-            padding: 16px 18px;
-
-            color: #d7c6c4;
-
-            background:
-                rgba(0, 0, 0, 0.34);
-
+            padding:14px 16px;
+            color:#d7c6c4;
+            background:rgba(0,0,0,0.34);
             border:
-                1px solid rgba(255, 255, 255, 0.1);
-
-            line-height: 1.55;
+                1px solid rgba(255,255,255,0.1);
+            font-size:0.9rem;
+            line-height:1.5;
         }
-
 
         .hb-control strong {
-            display: block;
-
-            margin-bottom: 5px;
-
-            color: #ffffff;
-
-            font-size: 0.78rem;
-
-            letter-spacing: 0.12em;
+            display:block;
+            margin-bottom:4px;
+            color:#ffffff;
+            font-size:0.75rem;
+            letter-spacing:0.12em;
         }
-
-
-        .hb-accessibility {
-            margin-top: 24px;
-            padding: 19px;
-
-            color: #cbbab8;
-
-            background:
-                rgba(0, 0, 0, 0.29);
-
-            border-left:
-                3px solid #86423d;
-
-            line-height: 1.65;
-        }
-
-
-        .hb-accessibility strong {
-            color: #ffffff;
-        }
-
 
         .hb-actions {
-            display: flex;
-
-            flex-direction: column;
-            align-items: center;
-
-            gap: 16px;
-
-            margin-top: 40px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:14px;
+            margin-top:31px;
         }
 
-
         #enterHorrorExperience {
-            padding: 18px 38px;
-
-            color: #ff6962;
-            background: #160000;
-
-            border:
-                2px solid #ff4038;
-
-            border-radius: 5px;
-
-            font-size: 1rem;
-            font-weight: 900;
-
-            letter-spacing: 0.15em;
-
-            cursor: pointer;
+            padding:18px 38px;
+            color:#ff6962;
+            background:#160000;
+            border:2px solid #ff4038;
+            border-radius:5px;
+            font-size:1rem;
+            font-weight:900;
+            letter-spacing:0.15em;
+            cursor:pointer;
 
             text-shadow:
                 0 0 8px red;
 
             box-shadow:
-                0 0 12px rgba(255, 0, 0, 0.62);
+                0 0 12px rgba(255,0,0,0.62);
 
             animation:
                 hbEnterPulse
@@ -13715,158 +13337,136 @@ openingScreen.innerHTML = `
                 infinite;
         }
 
-
         @keyframes hbEnterPulse {
-
             0%,
             100% {
-                transform: scale(1);
+                transform:scale(1);
 
                 box-shadow:
-                    0 0 10px rgba(255, 0, 0, 0.52),
-                    0 0 22px rgba(255, 0, 0, 0.2);
+                    0 0 10px rgba(255,0,0,0.52),
+                    0 0 22px rgba(255,0,0,0.2);
             }
 
-
             50% {
-                color: #ffffff;
-
-                transform: scale(1.035);
+                color:#ffffff;
+                transform:scale(1.035);
 
                 box-shadow:
                     0 0 18px red,
-                    0 0 38px rgba(255, 0, 0, 0.72);
+                    0 0 38px rgba(255,0,0,0.72);
             }
-
         }
 
+        #enterHorrorExperience:hover {
+    color:#ffffff;
+    background:#6b0000;
+}
 
-        #enterHorrorExperience:hover,
-        #enterHorrorExperience:focus-visible {
-            color: #ffffff;
-            background: #6b0000;
+#enterHorrorExperience:focus,
+#enterHorrorExperience:focus-visible {
+    color:#ffffff;
+    background:#6b0000;
 
-            outline:
-                3px solid #ffffff;
+    outline:4px solid #ffffff !important;
+    outline-offset:6px;
 
-            outline-offset: 4px;
-        }
+    box-shadow:
+        0 0 0 2px #ff4038,
+        0 0 18px rgba(255,0,0,0.9),
+        0 0 34px rgba(255,0,0,0.55);
+}
 
 
         #enterHorrorExperience:active {
-            background: #980000;
-
-            transform: scale(0.98);
+            background:#980000;
+            transform:scale(0.98);
         }
-
 
         #openProjectSnapshot {
-            padding: 12px 19px;
-
-            color: #c9bab8;
-            background: transparent;
-
-            border:
-                1px solid #675452;
-
-            border-radius: 4px;
-
-            font-size: 0.76rem;
-            font-weight: 800;
-
-            letter-spacing: 0.13em;
-
-            cursor: pointer;
+            padding:12px 19px;
+            color:#c9bab8;
+            background:transparent;
+            border:1px solid #675452;
+            border-radius:4px;
+            font-size:0.76rem;
+            font-weight:800;
+            letter-spacing:0.13em;
+            cursor:pointer;
         }
 
+        #openProjectSnapshot:hover {
+    color:#ffffff;
+    border-color:#ff6a62;
+}
 
-        #openProjectSnapshot:hover,
-        #openProjectSnapshot:focus-visible {
-            color: #ffffff;
+#openProjectSnapshot:focus,
+#openProjectSnapshot:focus-visible {
+    color:#ffffff;
+    border-color:#ff6a62;
 
-            border-color: #ff6a62;
+    outline:4px solid #ffffff !important;
+    outline-offset:5px;
 
-            outline:
-                2px solid #ffffff;
+    box-shadow:
+        0 0 14px rgba(255,0,0,0.65);
+}
+        
 
-            outline-offset: 3px;
-        }
-
-
-        @media (max-width: 750px) {
-
+        @media (max-width:750px) {
             .hb-discovery-grid,
             .hb-controls {
-                grid-template-columns: 1fr;
+                grid-template-columns:1fr;
             }
-
         }
 
-
-        @media (max-width: 500px) {
-
+        @media (max-width:500px) {
             .hb-home {
-                width: min(100% - 30px, 980px);
-                padding-top: 46px;
+                width:min(100% - 30px, 980px);
+                padding-top:42px;
             }
-
 
             #enterHorrorExperience {
-                width: 100%;
-                max-width: 360px;
-
-                padding: 17px 20px;
+                width:100%;
+                max-width:360px;
+                padding:17px 20px;
             }
-
         }
 
-
-        @media (prefers-reduced-motion: reduce) {
-
+        @media (prefers-reduced-motion:reduce) {
             #enterHorrorExperience {
-                animation: none;
+                animation:none;
             }
-
         }
-
     </style>
 
-
     <main class="hb-home">
-
-
         <header class="hb-hero">
 
             <div class="hb-kicker">
                 Interactive Horror Psychology Project
             </div>
 
-
             <h1 class="hb-title">
                 The Horror Brain
             </h1>
-
 
             <div class="hb-question">
                 Why do we willingly choose to feel afraid?
             </div>
 
-
             <p class="hb-lead">
-
-                Horror creates a strange contradiction. Audiences
-                know that fictional threats cannot physically harm
-                them, yet people voluntarily choose to experience
-                suspense, anxiety, shock, and fear.
-
-                My earlier research began by asking why an experience
-                designed to frighten us can still feel entertaining,
-                meaningful, or appealing.
-
+                Horror creates a strange contradiction: we choose
+                experiences designed to frighten and stress us even
+                when we know the threat is fictional. The Horror Brain
+                explores how different horror techniques can shape
+                that fear in different ways.
             </p>
 
-        </header>
+            <div class="hb-credit">
+                Candy Vega · WRIT 1301 · Project 3
+            </div>
 
+        </header>
 
         <section class="hb-section">
 
@@ -13874,39 +13474,16 @@ openingScreen.innerHTML = `
                 01 · From P2 to P3
             </div>
 
-
             <h2>
                 One question led to another.
             </h2>
 
-
             <p>
-
-                My previous project explored why people may enjoy
-                horror despite voluntarily exposing themselves to
-                fear and stress. That research introduced ideas
-                connected to prediction, arousal, uncertainty,
-                emotional control, and confronting frightening ideas
-                from a position of physical safety.
-
+                My previous research asked why people enjoy horror
+                and explored prediction, arousal, uncertainty, and
+                controlled fear. That research left me with another
+                question.
             </p>
-
-
-            <p>
-
-                But the research left me with another question:
-                <strong>
-                    Do all horror films create fear in the same way?
-                </strong>
-
-                I became especially interested in the difference
-                between slashers, which often confront audiences
-                with visible and immediate threats, and psychological
-                thrillers, which may limit information and prolong
-                uncertainty.
-
-            </p>
-
 
             <div class="hb-guiding-question">
 
@@ -13914,20 +13491,16 @@ openingScreen.innerHTML = `
                     Guiding Question
                 </div>
 
-
                 <strong>
-
                     How do different horror subgenres create
                     different experiences of fear, and what can
                     those differences reveal about the way audiences
                     respond to fictional threats?
-
                 </strong>
 
             </div>
 
         </section>
-
 
         <section class="hb-section">
 
@@ -13935,73 +13508,45 @@ openingScreen.innerHTML = `
                 02 · Why It Matters
             </div>
 
-
             <h2>
-                Not every frightening experience affects us in the same way.
+                Fear is constructed.
             </h2>
 
-
             <p>
-
-                The goal of this project is not to determine which
-                horror subgenre is scarier or which response is
-                correct. Instead, <strong>The Horror Brain</strong>
-                asks viewers to become more aware of how fear is
-                constructed.
-
-            </p>
-
-
-            <p>
-
-                Recognizing these techniques can help audiences
-                understand why one form of horror affects them
-                differently from another. Viewers can begin noticing
-                how filmmakers use sound, visibility, timing,
-                anticipation, and uncertainty to shape an experience.
-
+                The goal is not to decide whether one horror
+                subgenre is scarier. It is to notice how techniques
+                such as sound, visibility, timing, anticipation,
+                and uncertainty shape attention and reactions
+                differently.
             </p>
 
         </section>
 
-
         <section class="hb-section">
 
             <div class="hb-label">
-                03 · The Interactive Experience
+                03 · Neural Scan // Diagnostic
             </div>
-
 
             <h2>
                 Experience the difference before reading about it.
             </h2>
 
-
             <p>
-
-                Instead of presenting the research first, this
-                project asks you to experience the difference. You
-                will enter a dark house after hearing a disturbance
-                upstairs and decide how you would genuinely respond.
-
+                Enter the house and respond naturally to the threat.
+                Your decision determines which Horror Brain route
+                appears first, and the research afterward explains
+                what that response may represent.
             </p>
 
-
-            <p>
-
-                Your choice determines which research path you
-                encounter first. After completing that path, you can
-                explore the alternative response and compare the two
-                experiences.
-
-            </p>
-
+            <div class="hb-diagnostic">
+                Diagnostic Sequence:
+                Experience → Understand → Compare
+            </div>
 
             <div class="hb-discovery-grid">
 
-
                 <article class="hb-discovery-card">
-
                     <div class="hb-card-number">
                         01
                     </div>
@@ -14011,14 +13556,12 @@ openingScreen.innerHTML = `
                     </h3>
 
                     <p>
-                        Make an instinctive choice inside an uncertain threat.
+                        Make an instinctive choice inside an
+                        uncertain threat.
                     </p>
-
                 </article>
 
-
                 <article class="hb-discovery-card">
-
                     <div class="hb-card-number">
                         02
                     </div>
@@ -14028,14 +13571,12 @@ openingScreen.innerHTML = `
                     </h3>
 
                     <p>
-                        Connect your choice to research about horror psychology.
+                        Discover what your choice represents
+                        through horror research.
                     </p>
-
                 </article>
 
-
                 <article class="hb-discovery-card">
-
                     <div class="hb-card-number">
                         03
                     </div>
@@ -14045,16 +13586,14 @@ openingScreen.innerHTML = `
                     </h3>
 
                     <p>
-                        Try the alternative path and compare it with student responses.
+                        Explore the alternative route and compare
+                        it with student responses.
                     </p>
-
                 </article>
-
 
             </div>
 
         </section>
-
 
         <section class="hb-section">
 
@@ -14062,169 +13601,150 @@ openingScreen.innerHTML = `
                 04 · How to Play
             </div>
 
-
             <h2>
                 Explore. Notice. Choose.
             </h2>
 
-
             <div class="hb-controls">
 
-
                 <div class="hb-control">
-
                     <strong>
                         LOOK
                     </strong>
 
-                    Use two fingers on the trackpad to look around
-                    the 3D environment.
-
+                    Use two fingers on the trackpad to look
+                    around the 3D environment.
                 </div>
 
-
                 <div class="hb-control">
-
                     <strong>
                         AIM
                     </strong>
 
-                    Point the + in the center of the screen toward
-                    objects.
-
+                    Point the + in the center of the screen
+                    toward objects.
                 </div>
 
-
                 <div class="hb-control">
-
                     <strong>
                         INTERACT
                     </strong>
 
                     Click when a glowing action prompt appears.
-
                 </div>
 
-
                 <div class="hb-control">
-
                     <strong>
                         CHOOSE
                     </strong>
 
-                    Respond as you genuinely would. Your decision
-                    determines which path appears first.
-
+                    Respond naturally. Your decision determines
+                    which route appears first.
                 </div>
 
-
                 <div class="hb-control">
-
                     <strong>
                         READ
                     </strong>
 
                     Informational pages use normal two-finger
                     scrolling.
-
                 </div>
 
-
                 <div class="hb-control">
-
                     <strong>
                         COMPARE
                     </strong>
 
-                    After completing one route, use the other-choice
-                    button to experience the alternative path.
-
+                    After one route, try the other choice to
+                    experience the alternative path.
                 </div>
 
-
-            </div>
-
-
-            <div class="hb-accessibility">
-
-                <strong>Accessibility:</strong>
-
-               Images include alternative text where appropriate,
-    embedded media use descriptive titles, and interactive
-    controls include visible keyboard focus.
             </div>
 
         </section>
 
-
         <div class="hb-actions">
 
-
             <button
-                id="enterHorrorExperience"
-                type="button"
-            >
+    id="enterHorrorExperience"
+    type="button"
+    onfocus="
+        this.style.animation='none';
+        this.style.outline='5px solid white';
+        this.style.outlineOffset='6px';
+        this.style.background='#6b0000';
+        this.style.color='white';
+    "
+    onblur="
+        this.style.animation='hbEnterPulse 1.35s ease-in-out infinite';
+        this.style.outline='none';
+        this.style.outlineOffset='0';
+        this.style.background='#160000';
+        this.style.color='#ff6962';
+    "
+>
                 ENTER THE EXPERIENCE
             </button>
 
-
             <button
-                id="openProjectSnapshot"
-                type="button"
-            >
+    id="openProjectSnapshot"
+    type="button"
+    onfocus="
+        this.style.outline='5px solid white';
+        this.style.outlineOffset='6px';
+        this.style.background='#6b0000';
+        this.style.color='white';
+        this.style.borderColor='#ff6a62';
+    "
+    onblur="
+        this.style.outline='none';
+        this.style.outlineOffset='0';
+        this.style.background='transparent';
+        this.style.color='#c9bab8';
+        this.style.borderColor='#675452';
+    "
+>
                 PRESENTATION SNAPSHOT
             </button>
 
-
         </div>
-
 
     </main>
 `;
-
 
 document.body.appendChild(
     openingScreen
 );
 
-
 // Stop Home's wheel events from reaching the 3D camera.
 // The browser remains free to scroll Home normally.
-
 openingScreen.addEventListener(
     "wheel",
     (event) => {
-
         event.stopPropagation();
-
     },
     {
-        passive: true
+        passive:true
     }
 );
 
-
 // Keep the 3D scenario hidden until the main button is used.
-
 intro.style.display =
     "none";
 
 choices.style.display =
     "none";
 
-
 const enterHorrorExperience =
     document.getElementById(
         "enterHorrorExperience"
     );
 
-
 const openProjectSnapshot =
     document.getElementById(
         "openProjectSnapshot"
     );
-
-
 // ==========================================================
 // HOME -> 3D EXPERIENCE
 // ==========================================================
@@ -14268,51 +13788,10 @@ enterHorrorExperience.addEventListener(
 
 
 
-// ==========================================================
-// HOME -> 3D EXPERIENCE
-// ==========================================================
-
-enterHorrorExperience.addEventListener(
-    "click",
-    () => {
-
-        fadeToBlack(
-            () => {
-
-                openingScreen.style.display =
-                    "none";
-
-
-                gameState =
-                    "downstairs";
-
-
-                downstairs.visible =
-                    true;
-
-
-                intro.style.display =
-                    "block";
-
-
-                choices.style.display =
-                    "flex";
-
-
-                showStatus(
-                    "2:12 AM. YOU HEAR A NOISE UPSTAIRS.",
-                    3500
-                );
-
-            }
-        );
-    }
-);
-
-
-// ==========================================================
+// // ==========================================================
 // PRESENTATION SNAPSHOT PAGE
 // ==========================================================
+
 const presentationSnapshotPage =
     document.createElement("section");
 
@@ -14323,26 +13802,38 @@ presentationSnapshotPage.setAttribute(
 
 presentationSnapshotPage.style.position =
     "fixed";
+
 presentationSnapshotPage.style.inset =
     "0";
+
 presentationSnapshotPage.style.zIndex =
     "1250";
+
 presentationSnapshotPage.style.display =
     "none";
+
 presentationSnapshotPage.style.overflowX =
     "hidden";
+
 presentationSnapshotPage.style.overflowY =
     "auto";
+
 presentationSnapshotPage.style.touchAction =
     "pan-y";
+
 presentationSnapshotPage.style.color =
     "#f8eeee";
+
 presentationSnapshotPage.style.fontFamily =
     "Arial, Helvetica, sans-serif";
+
 presentationSnapshotPage.style.background =
     "linear-gradient(180deg, #050505 0%, #210403 55%, #080808 100%)";
+
+
 presentationSnapshotPage.innerHTML = `
     <style>
+
         .snapshot-content {
             width:min(1000px, calc(100% - 48px));
             margin:0 auto;
@@ -14580,9 +14071,12 @@ presentationSnapshotPage.innerHTML = `
                 grid-template-columns:1fr;
             }
         }
+
     </style>
 
+
     <main class="snapshot-content">
+
         <p class="snapshot-kicker">
             The Horror Brain
         </p>
@@ -14596,7 +14090,9 @@ presentationSnapshotPage.innerHTML = `
             and original student responses behind the project.
         </p>
 
+
         <section class="snapshot-section">
+
             <div class="snapshot-label">
                 01 · From P2 to P3
             </div>
@@ -14606,8 +14102,10 @@ presentationSnapshotPage.innerHTML = `
             </h2>
 
             <div class="snapshot-flow">
+
                 <div class="snapshot-flow-card">
                     <strong>P2</strong>
+
                     <span>
                         Why do people willingly consume horror
                         when it is designed to frighten them?
@@ -14622,7 +14120,10 @@ presentationSnapshotPage.innerHTML = `
                 </div>
 
                 <div class="snapshot-flow-card">
-                    <strong>Question Left Behind</strong>
+                    <strong>
+                        Question Left Behind
+                    </strong>
+
                     <span>
                         Do different horror subgenres create
                         different kinds of fear?
@@ -14638,15 +14139,20 @@ presentationSnapshotPage.innerHTML = `
 
                 <div class="snapshot-flow-card">
                     <strong>P3</strong>
+
                     <span>
                         The Horror Brain compares two different
                         ways fictional threats can organize fear.
                     </span>
                 </div>
+
             </div>
+
         </section>
 
+
         <section class="snapshot-section">
+
             <div class="snapshot-label">
                 02 · The Interactive Idea
             </div>
@@ -14656,39 +14162,56 @@ presentationSnapshotPage.innerHTML = `
             </h2>
 
             <p>
-                Visitors encounter the frightening situation before
-                being told what their choice represents. The goal is
-                to experience the difference first and interpret it
-                through research afterward.
+                Visitors encounter the frightening situation
+                before being told what their choice represents.
+                The goal is to experience the difference first
+                and interpret it through research afterward.
             </p>
 
             <div class="snapshot-routes">
+
                 <article class="snapshot-route">
-                    <strong>SLASHER BRAIN</strong>
+
+                    <strong>
+                        SLASHER BRAIN
+                    </strong>
+
                     <h3>
                         Immediate Confrontation
                     </h3>
+
                     <p>
                         Visible danger, sudden sensory cues,
                         pressure to react, and rapid changes
                         between anticipation and confrontation.
                     </p>
+
                 </article>
 
                 <article class="snapshot-route">
-                    <strong>THRILLER BRAIN</strong>
+
+                    <strong>
+                        THRILLER BRAIN
+                    </strong>
+
                     <h3>
                         Sustained Uncertainty
                     </h3>
+
                     <p>
                         Hidden threats, incomplete information,
                         silence, waiting, and continued prediction.
                     </p>
+
                 </article>
+
             </div>
+
         </section>
 
+
         <section class="snapshot-section">
+
             <div class="snapshot-label">
                 03 · What the Research Adds
             </div>
@@ -14698,16 +14221,21 @@ presentationSnapshotPage.innerHTML = `
             </h2>
 
             <p>
-                The published research connects horror to prediction,
-                uncertainty, physiological arousal, sensation seeking,
-                and the experience of fear from a position of physical
-                safety. The two routes use those ideas differently:
-                one emphasizes immediate reaction, while the other
-                emphasizes anticipation and incomplete information.
+                The published research connects horror to
+                prediction, uncertainty, physiological arousal,
+                sensation seeking, and the experience of fear
+                from a position of physical safety. The two
+                routes use those ideas differently: one
+                emphasizes immediate reaction, while the other
+                emphasizes anticipation and incomplete
+                information.
             </p>
+
         </section>
 
+
         <section class="snapshot-section">
+
             <div class="snapshot-label">
                 04 · Original Student Research
             </div>
@@ -14717,18 +14245,22 @@ presentationSnapshotPage.innerHTML = `
             </h2>
 
             <p>
-                My anonymous student survey is an original primary
-                source for the project. Data collection is still in
-                progress, so these results represent the current
-                responses rather than all horror audiences.
+                My anonymous student survey became an original
+                primary source for the project and includes
+                30 responses. The results gave me a way to
+                compare the published research with how actual
+                viewers describe their own reactions to horror.
             </p>
 
             <div class="snapshot-data">
+
                 <div class="snapshot-stat">
+
                     <div class="snapshot-stat-number">
                         ${Math.round(
                             studentSurveyData.survivalChoice.hide /
-                            studentSurveyData.totalResponses * 100
+                            studentSurveyData.totalResponses *
+                            100
                         )}%
                     </div>
 
@@ -14739,15 +14271,21 @@ presentationSnapshotPage.innerHTML = `
                     <div class="snapshot-stat-note">
                         ${studentSurveyData.survivalChoice.hide}
                         of ${studentSurveyData.totalResponses}
-                        current responses
+                        survey responses
                     </div>
+
                 </div>
 
+
                 <div class="snapshot-stat">
+
                     <div class="snapshot-stat-number">
                         ${Math.round(
-                            studentSurveyData.hiddenThreatReaction.predictionFocused /
-                            studentSurveyData.totalResponses * 100
+                            studentSurveyData
+                                .hiddenThreatReaction
+                                .predictionFocused /
+                            studentSurveyData.totalResponses *
+                            100
                         )}%
                     </div>
 
@@ -14758,11 +14296,16 @@ presentationSnapshotPage.innerHTML = `
                     <div class="snapshot-stat-note">
                         When the threat remained hidden
                     </div>
+
                 </div>
+
             </div>
+
         </section>
 
+
         <section class="snapshot-takeaway">
+
             <div class="snapshot-label">
                 05 · So What?
             </div>
@@ -14774,14 +14317,18 @@ presentationSnapshotPage.innerHTML = `
             <p>
                 Different techniques can shape attention,
                 anticipation, physical reactions, and behavioral
-                choices differently. The goal of The Horror Brain
-                is to help viewers notice how fear is being
-                constructed and recognize which techniques affect
-                them personally.
+                choices differently. The goal of
+                <em>The Horror Brain</em> is to help viewers
+                notice how fear is being constructed and
+                recognize which techniques affect them
+                personally.
             </p>
+
         </section>
 
+
         <div class="snapshot-actions">
+
             <button
                 id="snapshotDemoExperience"
                 class="snapshot-button"
@@ -14797,9 +14344,12 @@ presentationSnapshotPage.innerHTML = `
             >
                 RETURN HOME
             </button>
+
         </div>
+
     </main>
 `;
+
 
 document.body.appendChild(
     presentationSnapshotPage
